@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Virtual Living Room</title>
+
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
+<style>
+
+body{
+  margin:0;
+}
+
+#panel{
+  position:fixed;
+  z-index:9999;
+  top:8px;
+  left:8px;
+  color:white;
+  background:#172b39;
+  padding:8px;
+  border-radius:8px;
+  font-family:Arial,sans-serif;
+}
+
+button{
+  padding:8px;
+  margin:2px;
+  cursor:pointer;
+}
+
+#status{
+  font:14px sans-serif;
+  margin-left:5px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- CONTROL PANEL -->
+<!-- ========================= -->
+
+<div id="panel">
+
+<span id="design">
+
+<button onclick="sofaColor('#9FC5D8')">
+Baby Blue Sofa
+</button>
+
+<button onclick="sofaColor('#B88B68')">
+Beige Sofa
+</button>
+
+<button onclick="wall('#E8DCC8')">
+Beige Wall
+</button>
+
+<button onclick="wall('#A8BBA2')">
+Green Wall
+</button>
+
+<button onclick="moveLivingRoom(-1)">
+Layout A
+</button>
+
+<button onclick="moveLivingRoom(1)">
+Layout B
+</button>
+
+<button onclick="resetRoom()">
+Reset
+</button>
+
+</span>
+
+
+<button id="enter">
+Enter VR
+</button>
+
+<button id="exit" hidden>
+Exit VR
+</button>
+
+<button id="reset" hidden>
+Recenter
+</button>
+
+<span id="status"></span>
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- SCENE -->
+<!-- ========================= -->
+
+<a-scene
+vr-mode-ui="enabled: false"
+background="color: #D9E8F0"
+>
+
+
+<!-- ========================= -->
+<!-- FLOOR -->
+<!-- ========================= -->
+
+<a-box
+position="0 -0.05 -2"
+width="5"
+height="0.1"
+depth="4"
+color="#D8C2A8">
+</a-box>
+
+
+
+<!-- ========================= -->
+<!-- DESIGNED FEATURE WALL -->
+<!-- ========================= -->
+
+<!-- Main wall -->
+
+<a-box
+id="backWall"
+position="0 1.5 -4"
+width="5"
+height="3"
+depth="0.1"
+color="#E7DFD2">
+</a-box>
+
+
+<!-- Central decorative panel -->
+
+<a-box
+position="0 1.55 -3.92"
+width="2.35"
+height="2.25"
+depth="0.08"
+color="#D8C7B2">
+</a-box>
+
+
+
+<!-- LEFT WOOD SLATS -->
+
+<a-box
+position="-1.75 1.5 -3.90"
+width="0.12"
+height="2.7"
+depth="0.10"
+color="#8B6548">
+</a-box>
+
+<a-box
+position="-1.50 1.5 -3.90"
+width="0.12"
+height="2.7"
+depth="0.10"
+color="#8B6548">
+</a-box>
+
+<a-box
+position="-1.25 1.5 -3.90"
+width="0.12"
+height="2.7"
+depth="0.10"
+color="#8B6548">
+</a-box>
+
+
+
+<!-- RIGHT WOOD SLATS -->
+
+<a-box
+position="1.25 1.5 -3.90"
+width="0.12"
+height="2.7"
+depth="0.10"
+color="#8B6548">
+</a-box>
+
+<a-box
+position="1.50 1.5 -3.90"
+width="0.12"
+height="2.7"
+depth="0.10"
+color="#8B6548">
+</a-box>
+
+<a-box
+position="1.75 1.5 -3.90"
+width="0.12"
+height="2.7"
+depth="0.10"
+color="#8B6548">
+</a-box>
+
+
+
+<!-- CENTRAL HORIZONTAL WOOD FEATURE -->
+
+<a-box
+position="0 2.35 -3.84"
+width="2.35"
+height="0.08"
+depth="0.08"
+color="#8B6548">
+</a-box>
+
+
+
+<!-- LOWER WOOD PANEL -->
+
+<a-box
+position="0 0.55 -3.88"
+width="2.35"
+height="0.12"
+depth="0.08"
+color="#8B6548">
+</a-box>
+
+
+
+<!-- ========================= -->
+<!-- LEFT WALL -->
+<!-- ========================= -->
+
+<a-box
+position="-2.5 1.5 -2"
+width="0.1"
+height="3"
+depth="4"
+color="#C5D0C9">
+</a-box>
+
+
+
+<!-- ========================= -->
+<!-- RIGHT WALL -->
+<!-- ========================= -->
+
+<a-box
+position="2.5 1.5 -2"
+width="0.1"
+height="3"
+depth="4"
+color="#C5D0C9">
+</a-box>
+
+
+
+<!-- ========================= -->
+<!-- LIVING ROOM GROUP -->
+<!-- ========================= -->
+
+<a-entity
+id="livingRoom"
+position="0 0 0"
+>
+
+
+
+<!-- ========================= -->
+<!-- SOFA -->
+<!-- ========================= -->
+
+<a-entity
+id="sofa"
+position="0 0 -3"
+>
+
+
+<!-- Sofa seat -->
+
+<a-box
+class="sofaColor"
+position="0 0.45 0"
+width="2.4"
+height="0.35"
+depth="0.9"
+color="#9FC5D8">
+</a-box>
+
+
+<!-- Sofa back -->
+
+<a-box
+class="sofaColor"
+position="0 1.05 0.32"
+width="2.4"
+height="1.2"
+depth="0.25"
+color="#9FC5D8">
+</a-box>
+
+
+<!-- Left arm -->
+
+<a-box
+class="sofaColor"
+position="-1.15 0.75 0"
+width="0.2"
+height="0.7"
+depth="0.9"
+color="#9FC5D8">
+</a-box>
+
+
+<!-- Right arm -->
+
+<a-box
+class="sofaColor"
+position="1.15 0.75 0"
+width="0.2"
+height="0.7"
+depth="0.9"
+color="#9FC5D8">
+</a-box>
+
+
+</a-entity>
+
+
+
+<!-- ========================= -->
+<!-- LEFT BURGUNDY ARMCHAIR -->
+<!-- ========================= -->
+
+<a-entity
+id="leftChair"
+position="-1.65 0 -1.65"
+>
+
+
+<!-- Seat -->
+
+<a-box
+class="chairColor"
+position="0 0.45 0"
+width="0.9"
+height="0.3"
+depth="0.9"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Back -->
+
+<a-box
+class="chairColor"
+position="0 0.95 0.32"
+width="0.9"
+height="1"
+depth="0.2"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Left arm -->
+
+<a-box
+class="chairColor"
+position="-0.4 0.7 0"
+width="0.15"
+height="0.6"
+depth="0.9"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Right arm -->
+
+<a-box
+class="chairColor"
+position="0.4 0.7 0"
+width="0.15"
+height="0.6"
+depth="0.9"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Legs -->
+
+<a-box
+position="-0.35 0.2 -0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+<a-box
+position="0.35 0.2 -0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+<a-box
+position="-0.35 0.2 0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+<a-box
+position="0.35 0.2 0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+
+</a-entity>
+
+
+
+<!-- ========================= -->
+<!-- RIGHT BURGUNDY ARMCHAIR -->
+<!-- ========================= -->
+
+<a-entity
+id="rightChair"
+position="1.65 0 -1.65"
+>
+
+
+<!-- Seat -->
+
+<a-box
+class="chairColor"
+position="0 0.45 0"
+width="0.9"
+height="0.3"
+depth="0.9"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Back -->
+
+<a-box
+class="chairColor"
+position="0 0.95 0.32"
+width="0.9"
+height="1"
+depth="0.2"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Left arm -->
+
+<a-box
+class="chairColor"
+position="-0.4 0.7 0"
+width="0.15"
+height="0.6"
+depth="0.9"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Right arm -->
+
+<a-box
+class="chairColor"
+position="0.4 0.7 0"
+width="0.15"
+height="0.6"
+depth="0.9"
+color="#7A1F2B">
+</a-box>
+
+
+<!-- Legs -->
+
+<a-box
+position="-0.35 0.2 -0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+<a-box
+position="0.35 0.2 -0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+<a-box
+position="-0.35 0.2 0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+<a-box
+position="0.35 0.2 0.35"
+width="0.08"
+height="0.4"
+depth="0.08"
+color="#4A2025">
+</a-box>
+
+
+</a-entity>
+
+
+
+<!-- ========================= -->
+<!-- COFFEE TABLE -->
+<!-- ========================= -->
+
+<a-entity
+id="coffeeTable"
+position="0 0 -1.25"
+>
+
+
+<!-- Round tabletop -->
+
+<a-cylinder
+position="0 0.48 0"
+radius="0.65"
+height="0.12"
+color="#8B5E3C">
+</a-cylinder>
+
+
+<!-- Table base -->
+
+<a-cylinder
+position="0 0.23 0"
+radius="0.12"
+height="0.45"
+color="#6F4A30">
+</a-cylinder>
+
+
+</a-entity>
+
+
+</a-entity>
+
+
+
+<!-- ========================= -->
+<!-- CAMERA -->
+<!-- ========================= -->
+
+<a-camera
+id="view"
+position="0 1.6 0"
+look-controls="magicWindowTrackingEnabled: false"
+wasd-controls="acceleration: 18">
+</a-camera>
+
+
+</a-scene>
+
+
+
+<script>
+
+
+/* ========================= */
+/* SOFA COLOR */
+/* ========================= */
+
+function sofaColor(c){
+
+document
+.querySelectorAll(".sofaColor")
+.forEach(e =>
+e.setAttribute("color",c)
+);
+
+}
+
+
+
+/* ========================= */
+/* WALL COLOR */
+/* ========================= */
+
+function wall(c){
+
+document
+.querySelector("#backWall")
+.setAttribute("color",c);
+
+}
+
+
+
+/* ========================= */
+/* MOVE LIVING ROOM */
+/* ========================= */
+
+function moveLivingRoom(x){
+
+document
+.querySelector("#livingRoom")
+.setAttribute(
+"position",
+{
+x:x,
+y:0,
+z:0
+}
+);
+
+}
+
+
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+function resetRoom(){
+
+sofaColor("#9FC5D8");
+
+document
+.querySelector("#backWall")
+.setAttribute(
+"color",
+"#E7DFD2"
+);
+
+document
+.querySelector("#livingRoom")
+.setAttribute(
+"position",
+{
+x:0,
+y:0,
+z:0
+}
+);
+
+}
+
+
+
+/* ========================= */
+/* VR SYSTEM */
+/* ========================= */
+
+const scene =
+document.querySelector('a-scene');
+
+const view =
+document.querySelector('#view');
+
+const enter =
+document.querySelector('#enter');
+
+const exit =
+document.querySelector('#exit');
+
+const reset =
+document.querySelector('#reset');
+
+const status =
+document.querySelector('#status');
+
+
+scene.addEventListener(
+'loaded',
+()=>{
+
+
+const T = AFRAME.THREE;
+
+const renderer =
+scene.renderer;
+
+const stereo =
+new T.StereoCamera();
+
+stereo.eyeSep = 0.064;
+
+stereo.aspect = 0.5;
+
+
+const original =
+renderer.render.bind(renderer);
+
+const size =
+new T.Vector2();
+
+
+let active = false;
+
+let saved;
+
+let raw = null;
+
+let reference = null;
+
+
+const euler =
+new T.Euler();
+
+const q =
+new T.Quaternion();
+
+const z =
+new T.Vector3(0,0,1);
+
+const fix =
+new T.Quaternion(
+-Math.sqrt(.5),
+0,
+0,
+Math.sqrt(.5)
+);
+
+const rad =
+T.MathUtils.degToRad;
+
+
+
+/* ========================= */
+/* ORIENTATION */
+/* ========================= */
+
+function orientation(e){
+
+if(
+e.alpha == null ||
+e.beta == null ||
+e.gamma == null
+) return;
+
+
+const angle =
+screen.orientation?.angle ??
+window.orientation ??
+0;
+
+
+euler.set(
+rad(e.beta),
+rad(e.alpha),
+-rad(e.gamma),
+'YXZ'
+);
+
+
+raw =
+new T.Quaternion()
+.setFromEuler(euler)
+.multiply(fix)
+.multiply(
+q.setFromAxisAngle(
+z,
+-rad(angle)
+)
+);
+
+
+if(!reference){
+
+reference =
+raw.clone();
+
+status.textContent =
+'Tracking active';
+
+}
+
+
+view.object3D.quaternion.copy(
+
+saved.rotation
+.clone()
+.multiply(
+
+reference
+.clone()
+.invert()
+.multiply(raw)
+
+)
+
+);
+
+}
+
+
+
+/* ========================= */
+/* STEREO RENDERING */
+/* ========================= */
+
+renderer.render =
+function(world,camera){
+
+if(
+!active ||
+camera !== scene.camera
+){
+
+return original(
+world,
+camera
+);
+
+}
+
+
+camera.updateMatrixWorld(true);
+
+stereo.update(camera);
+
+renderer.getSize(size);
+
+
+const w =
+Math.floor(size.x / 2);
+
+const h =
+size.y;
+
+
+renderer.setScissorTest(true);
+
+
+renderer.setViewport(
+0,
+0,
+w,
+h
+);
+
+renderer.setScissor(
+0,
+0,
+w,
+h
+);
+
+original(
+world,
+stereo.cameraL
+);
+
+
+renderer.setViewport(
+w,
+0,
+size.x-w,
+h
+);
+
+renderer.setScissor(
+w,
+0,
+size.x-w,
+h
+);
+
+original(
+world,
+stereo.cameraR
+);
+
+
+renderer.setScissorTest(false);
+
+renderer.setViewport(
+0,
+0,
+size.x,
+h
+);
+
+};
+
+
+
+/* ========================= */
+/* ENTER VR */
+/* ========================= */
+
+enter.onclick =
+async()=>{
+
+
+if(!window.isSecureContext){
+
+status.textContent =
+'Use HTTPS for sensors';
+
+return;
+
+}
+
+
+if(!window.DeviceOrientationEvent){
+
+status.textContent =
+'Orientation unavailable';
+
+return;
+
+}
+
+
+try{
+
+if(
+typeof DeviceOrientationEvent.requestPermission
+===
+'function'
+){
+
+if(
+await DeviceOrientationEvent.requestPermission()
+!==
+'granted'
+){
+
+status.textContent =
+'Permission denied';
+
+return;
+
+}
+
+}
+
+}
+catch(e){
+
+status.textContent =
+'Sensor permission failed';
+
+return;
+
+}
+
+
+saved = {
+
+rotation:
+view.object3D.quaternion.clone()
+
+};
+
+
+reference = null;
+
+raw = null;
+
+
+view.setAttribute(
+'look-controls',
+'enabled',
+false
+);
+
+view.setAttribute(
+'wasd-controls',
+'enabled',
+false
+);
+
+
+active = true;
+
+
+document
+.querySelector("#design")
+.hidden = true;
+
+
+enter.hidden = true;
+
+exit.hidden = false;
+
+reset.hidden = false;
+
+
+status.textContent =
+'Waiting for sensor data; hold phone horizontally';
+
+
+window.addEventListener(
+'deviceorientation',
+orientation
+);
+
+};
+
+
+
+/* ========================= */
+/* RECENTER */
+/* ========================= */
+
+reset.onclick = ()=>{
+
+if(raw){
+
+reference =
+raw.clone();
+
+}
+
+};
+
+
+
+/* ========================= */
+/* EXIT VR */
+/* ========================= */
+
+exit.onclick = ()=>{
+
+
+active = false;
+
+
+window.removeEventListener(
+'deviceorientation',
+orientation
+);
+
+
+view.object3D.quaternion.copy(
+saved.rotation
+);
+
+
+view.setAttribute(
+'look-controls',
+'enabled',
+true
+);
+
+view.setAttribute(
+'wasd-controls',
+'enabled',
+true
+);
+
+
+document
+.querySelector("#design")
+.hidden = false;
+
+
+enter.hidden = false;
+
+exit.hidden = true;
+
+reset.hidden = true;
+
+
+status.textContent =
+'Normal view';
+
+};
+
+
+});
+
+</script>
+
+
+</body>
+</html>
